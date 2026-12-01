@@ -64,3 +64,7 @@ git lfs pull
 ```
 
 The frozen weights are `checkpoints/ICA_CA_E1_best.pt` and `checkpoints/ICAFusion_baseline_best.pt`. Original LLVIP image datasets are deliberately excluded; download them from the LLVIP publisher. Do not interpret the RGB-webcam grayscale pseudo-thermal preview as validated dual-sensor thermal detection.
+
+## HPC demo and manuscript preparation
+
+The headless E1 PBS demo script is provided for the original HPC environment. It refuses execution unless exactly one CUDA GPU is visible. Confirm the cluster's approved physical GPU assignment mechanism with the administrator before use. The current E2 GPU assignment issue is separate and is not an E1 research result. The dated December 1 output files are demonstration images, not a new official evaluation.

@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N ICA_CA_E1_DEMO
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=01:00:00
+
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E1"
+CODE="$ROOT/strict-v3/code"
+PY="$ROOT/.e1-env/bin/python"
+CKPT="$ROOT/strict-v3/training_runs/E1_CA_STRICT/weights/best.pt"
+DEMO="$HOME/hpc_demo"
+mkdir -p "$DEMO/outputs"
+for f in "$PY" "$CODE/models/experimental.py" "$CKPT" "$DEMO/inference_engine.py" "$DEMO/samples/rgb/190001.jpg" "$DEMO/samples/thermal/190001.jpg"; do
+  if [[ ! -f "$f" ]]; then echo "MISSING: $f"; exit 2; fi
+done
+export MPLBACKEND=Agg WANDB_MODE=disabled OMP_NUM_THREADS=4
+export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+cd "$CODE"
+echo "Host $(hostname), PBS job ${PBS_JOBID:-unknown}"
+nvidia-smi
+"$PY" -c 'import torch; print("PyTorch",torch.__version__,"CUDA",torch.cuda.is_available(),"GPUs",torch.cuda.device_count()); assert torch.cuda.is_available(), "GPU unavailable"; assert torch.cuda.device_count() == 1, "GPU assignment visibility unresolved; contact HPC administrator"'
+"$PY" "$DEMO/inference_engine.py" \
+  --rgb "$DEMO/samples/rgb" \
+  --thermal "$DEMO/samples/thermal" \
+  --repo "$CODE" \
+  --weights "$CKPT" \
+  --device cuda:0 \
+  --img-size 640 \
+  --no-display \
+  --output "$DEMO/outputs"
+echo "SUCCESS: output images in $DEMO/outputs"
