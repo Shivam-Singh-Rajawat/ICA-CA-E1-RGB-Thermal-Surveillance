@@ -51,3 +51,16 @@ Original strict-v3 source files and frozen test metrics are copied intact. infer
 Full LLVIP dataset is already on D:/Thermal+RGB dataset/LLVIP and is not copied again. Four genuine paired test images are in samples/.
 The strict GPU training scripts inside training/ refer to original HPC paths and cannot be run locally without dataset/environment updates.
 All older research copies remain in the original OneDrive project and previously backed-up ZIPs.
+
+## Download frozen trained checkpoints
+
+The validated ICA-CA E1 and matched ICAFusion checkpoint files are stored with **Git LFS**, not normal Git blobs. To retrieve them:
+
+```powershell
+git lfs install
+git clone https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance.git
+cd ICA-CA-E1-RGB-Thermal-Surveillance
+git lfs pull
+```
+
+The frozen weights are `checkpoints/ICA_CA_E1_best.pt` and `checkpoints/ICAFusion_baseline_best.pt`. Original LLVIP image datasets are deliberately excluded; download them from the LLVIP publisher. Do not interpret the RGB-webcam grayscale pseudo-thermal preview as validated dual-sensor thermal detection.
