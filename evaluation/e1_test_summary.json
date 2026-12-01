@@ -1,0 +1,32 @@
+{
+  "protocol": "strict-v3 frozen-checkpoint evaluation",
+  "split": "test",
+  "image_pairs": 3463,
+  "weights": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/E1_CA_STRICT/weights/best.pt",
+  "weights_sha256": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8",
+  "split_yaml": "/home/shivam.15279/ICA-CA-E1/strict-v3/llvip_strict_v2.yaml",
+  "rgb_manifest": "/home/shivam.15279/ICA-CA-E1/strict-v3/test_rgb.txt",
+  "ir_manifest": "/home/shivam.15279/ICA-CA-E1/strict-v3/test_ir.txt",
+  "batch_size": 1,
+  "img_size": 640,
+  "device": "0",
+  "metrics": {
+    "TP": 7782.0,
+    "FP": 269.0,
+    "FN": 520.0,
+    "F1": 0.9517417488682488,
+    "precision": 0.966566912816844,
+    "recall": 0.9373644904842207,
+    "mAP50": 0.9728391504994853,
+    "mAP50_95": 0.6299837216007902
+  },
+  "timing_ms_per_image_inference_nms_total": [
+    15.976859350752493,
+    10.296342898200022,
+    26.273202248952515
+  ],
+  "validation_losses": "Not measured",
+  "miss_rate_metrics": "Not available; upstream hard-codes MR to zero",
+  "official_test_used_to_select_this_checkpoint": false,
+  "research_caveat": "Earlier project experiments evaluated LLVIP official test. This checkpoint was selected with strict-v3 internal validation only; the official test is held out relative to this retraining, but was not completely unseen by the research project."
+}

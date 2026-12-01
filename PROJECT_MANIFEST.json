@@ -1,0 +1,19 @@
+{
+  "created": "2026-11-21",
+  "type": "clean college showcase based on real strict-v3 source",
+  "source": "C:\\Users\\Shivam Singh Rajawat\\OneDrive\\Documents\\ChatGPT\\Thermal RGB Surveillance Project\\hpc-evaluation\\college_camera_demo\\code",
+  "results": "C:\\Users\\Shivam Singh Rajawat\\OneDrive\\Documents\\ChatGPT\\Thermal RGB Surveillance Project\\hpc-evaluation\\strict-v3-final-results",
+  "frozen_checkpoint_sha256": {
+    "ICA_CA_E1_best.pt": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8",
+    "ICAFusion_baseline_best.pt": "06ae19405c1d734e37cfa5fdc958fcd0bd0a78680fdb1a8c88669d9cec44638c"
+  },
+  "runtime_validated": false,
+  "raw_LLVIP_included": false,
+  "dataset_location": "D:\\Thermal+RGB dataset\\LLVIP",
+  "runtime_checked_on_laptop": true,
+  "paired_inference_passed": true,
+  "headless_webcam_single_frame_passed": true,
+  "continuous_gui_webcam_verified": false,
+  "runtime_evidence": "evaluation/LOCAL_RUNTIME_CHECK_2026-11-21.txt",
+  "webcam_thermal_mode": "grayscale-simulated, NOT real thermal"
+}

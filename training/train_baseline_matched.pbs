@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#PBS -N ICAFUS_B8_MATCHED
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb:host=gpu01
+#PBS -l walltime=30:00:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E1"
+STAGE="$ROOT/strict-v3"
+CODE="$STAGE/code"
+PY="$ROOT/.e1-env/bin/python"
+DATA="$STAGE/llvip_train_val_only.yaml"
+RUNS="$STAGE/training_runs"
+NAME="ICAFUS_BASE_STRICT_B8"
+test -s "$STAGE/preflight_verified.json"
+for file in "$PY" "$DATA" "$CODE/train.py" "$ROOT/runtime-source/yolov5l.pt"; do
+  if [[ ! -f "$file" ]]; then echo "Missing required file: $file" >&2; exit 2; fi
+done
+if [[ -e "$RUNS/$NAME" ]]; then echo "Refusing overwrite: $RUNS/$NAME" >&2; exit 3; fi
+mkdir -p "$RUNS"
+cd "$CODE"
+export PATH="$ROOT/.e1-env/bin:$PATH"
+export MPLBACKEND=Agg WANDB_MODE=disabled OMP_NUM_THREADS=4
+export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+echo "RUN_B4_START $(date -Is) PBS ${PBS_JOBID:-unknown} HOST $(hostname)"
+nvidia-smi
+"$PY" -c 'import torch; assert torch.cuda.is_available(), "CUDA not allocated"'
+exec "$PY" -m train \
+    --cfg models/transformer/yolov5l_Transfusion_LLVIP.yaml \
+    --data "$DATA" --weights "$ROOT/runtime-source/yolov5l.pt" \
+    --device 0 --workers 4 --epochs 60 --batch-size 8 --img-size 640 640 \
+    --project "$RUNS" --name "$NAME"

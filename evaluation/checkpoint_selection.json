@@ -1,0 +1,52 @@
+{
+  "protocol": "ICA-CA strict-v3, validation-selected models",
+  "timestamp_utc": "2026-11-17T22:34:47.418309+00:00",
+  "source": "/home/shivam.15279/ICA-CA-E1/strict-v3/code",
+  "source_code_train_sha256": "ac78acf2160f5f04da760d2d1217ad7f44f82d6f17895049ba3188dfb1de548c",
+  "source_code_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382",
+  "split_counts": {
+    "train": 10823,
+    "validation": 1202,
+    "official_test": 3463
+  },
+  "selection_metric": "validation mAP50-95",
+  "test_was_used_for_selection": false,
+  "previous_project_experiments_had_evaluated_official_test": true,
+  "both_training_jobs_verified_complete": true,
+  "selected_checkpoints": {
+    "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/E1_CA_STRICT/weights/best.pt": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8",
+    "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/ICAFUS_BASE_STRICT_B8/weights/best.pt": "06ae19405c1d734e37cfa5fdc958fcd0bd0a78680fdb1a8c88669d9cec44638c"
+  },
+  "models": {
+    "ICA-CA_E1": {
+      "job": {
+        "job_id": "47168.mgmt01",
+        "pbs_state": "F",
+        "exit_status": 0
+      },
+      "results_csv": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/E1_CA_STRICT/results.csv",
+      "results_csv_sha256": "79720dac53a56e944831b150c8b54e7555668909ea3a901ed8df54a9ab398149",
+      "epochs_completed": 60,
+      "best_validation_epoch": 30,
+      "best_validation_mAP50_95": 0.647942,
+      "best_validation_mAP50_at_selected_epoch": 0.977088,
+      "selected_checkpoint": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/E1_CA_STRICT/weights/best.pt",
+      "selected_checkpoint_sha256": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8"
+    },
+    "ICAFusion_baseline": {
+      "job": {
+        "job_id": "47222.mgmt01",
+        "pbs_state": "F",
+        "exit_status": 0
+      },
+      "results_csv": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/ICAFUS_BASE_STRICT_B8/results.csv",
+      "results_csv_sha256": "98a18bfc79aaff4deb869281e15e0f36f5997348d8cc288f74d10a7eb9e11ac8",
+      "epochs_completed": 60,
+      "best_validation_epoch": 41,
+      "best_validation_mAP50_95": 0.648967,
+      "best_validation_mAP50_at_selected_epoch": 0.979014,
+      "selected_checkpoint": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/ICAFUS_BASE_STRICT_B8/weights/best.pt",
+      "selected_checkpoint_sha256": "06ae19405c1d734e37cfa5fdc958fcd0bd0a78680fdb1a8c88669d9cec44638c"
+    }
+  }
+}

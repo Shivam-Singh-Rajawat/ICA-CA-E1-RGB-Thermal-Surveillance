@@ -1,0 +1,25 @@
+ICA-CA E1 local runtime verification - 2026-11-21
+Frozen test-evaluation metric figures were NOT recalculated or modified.
+
+Environment:
+Python 3.11.9, PyTorch 2.5.1+cpu, OpenCV 4.10.0, NumPy 1.26.4.
+Dependency imports and both checkpoint files passed setup checks.
+
+Real aligned LLVIP pair:
+Source: samples/rgb/190001.jpg and samples/thermal/190001.jpg.
+Actual frozen ICA-CA E1 checkpoint loaded successfully on CPU.
+One-pair forward pass and NMS SUCCEEDED: 2 persons, confidence 0.484 and 0.458.
+Recorded CPU inference: 4.23 seconds for this paired image.
+Saved annotated output: evaluation/VERIFIED_real_RGB_thermal_detection.jpg.
+
+Laptop webcam, simulated thermal:
+Actual webcam index 0 opened, one RGB frame successfully read (640x480).
+Model loaded and processed exactly 1 camera frame with --pseudo-thermal.
+Persons detected: 0. Inference: 5.73 seconds on CPU.
+Annotated one-frame MP4 stored only in local outputs/ directory and NOT bundled.
+The thermal panel was generated from grayscale RGB and is NOT a thermal reading.
+
+LIMITATIONS:
+The GUI live-view loop has not been independently tested to completion.
+The simulated-thermal camera results are NOT representative of true dual-stream accuracy.
+This is a single-frame demonstration test, not a replacement for official LLVIP evaluation.

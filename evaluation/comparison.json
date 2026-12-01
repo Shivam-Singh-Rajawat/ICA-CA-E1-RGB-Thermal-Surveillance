@@ -1,0 +1,65 @@
+{
+  "generated_utc": "2026-11-17T23:36:53.737841+00:00",
+  "official_test_pairs": 3463,
+  "freeze_sha256": "a7bd0b6143eced0863bc10d2623b2a9fc20b1855f0a833579be0cc63e28d4f03",
+  "models": {
+    "ICA-CA E1": {
+      "best_validation_epoch": 30,
+      "best_val_mAP50_95": 0.647942,
+      "best_val_mAP50": 0.977088,
+      "official_test": {
+        "TP": 7782.0,
+        "FP": 269.0,
+        "FN": 520.0,
+        "F1": 0.9517417488682488,
+        "precision": 0.966566912816844,
+        "recall": 0.9373644904842207,
+        "mAP50": 0.9728391504994853,
+        "mAP50_95": 0.6299837216007902
+      },
+      "timing_ms": [
+        15.976859350752493,
+        10.296342898200022,
+        26.273202248952515
+      ],
+      "weights_sha256": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8"
+    },
+    "ICAFusion baseline": {
+      "best_validation_epoch": 41,
+      "best_val_mAP50_95": 0.648967,
+      "best_val_mAP50": 0.979014,
+      "official_test": {
+        "TP": 7789.0,
+        "FP": 318.0,
+        "FN": 513.0,
+        "F1": 0.9493473317312288,
+        "precision": 0.9607547117572895,
+        "recall": 0.9382076608046254,
+        "mAP50": 0.9666824802692574,
+        "mAP50_95": 0.6255461759445602
+      },
+      "timing_ms": [
+        14.67309251466377,
+        9.033372007695505,
+        23.706464522359276
+      ],
+      "weights_sha256": "06ae19405c1d734e37cfa5fdc958fcd0bd0a78680fdb1a8c88669d9cec44638c"
+    }
+  },
+  "E1_minus_baseline": {
+    "TP": -7.0,
+    "FP": -49.0,
+    "FN": 7.0,
+    "F1": 0.002394417137020044,
+    "precision": 0.005812201059554489,
+    "recall": -0.000843170320404707,
+    "mAP50": 0.006156670230227923,
+    "mAP50_95": 0.004437545656230002
+  },
+  "limitations": [
+    "Single run and test split, no statistical significance established",
+    "Earlier project experiments saw official LLVIP test",
+    "Strict-v3 selected checkpoints using validation only",
+    "Upstream miss-rate metrics hardcoded to zero and excluded"
+  ]
+}

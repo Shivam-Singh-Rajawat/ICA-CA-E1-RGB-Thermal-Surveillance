@@ -1,0 +1,8 @@
+﻿path: /home/shivam.15279/ICA-CA-E1/llvip-data
+nc: 1
+names:
+- person
+train_rgb: /home/shivam.15279/ICA-CA-E1/strict-v3/train_rgb.txt
+train_ir: /home/shivam.15279/ICA-CA-E1/strict-v3/train_ir.txt
+val_rgb: /home/shivam.15279/ICA-CA-E1/strict-v3/val_rgb.txt
+val_ir: /home/shivam.15279/ICA-CA-E1/strict-v3/val_ir.txt

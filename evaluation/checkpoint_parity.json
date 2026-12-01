@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-11-19T12:07:00.424330+00:00",
+  "source": "Read-only matched strict-v3 audit, checkpoints verified against frozen hash",
+  "python_version": "3.9.18",
+  "torch_version": "2.8.0+cu128",
+  "expected_dataset": "/home/shivam.15279/ICA-CA-E1/strict-v3/llvip_train_val_only.yaml",
+  "models": {
+    "ICA-CA E1": {
+      "run": "E1_CA_STRICT",
+      "checkpoint_sha256": "ee0eb33a9af98d55a6095fc8fd1df63a197850129c053472707c16a63d25ddd8",
+      "training_cfg_recorded": "models/transformer/ica_ca_e1.yaml",
+      "training_yaml_nc": 1,
+      "checkpoint_model_nc": 1,
+      "head_nc": 1,
+      "head_output_per_anchor": 6,
+      "head_layer_count": 3,
+      "total_model_parameters": 120384154,
+      "p5_class": "E1P5Fusion",
+      "attention_modules": [
+        "model.22.channel_attention"
+      ],
+      "p5_residual_attention_parameters": 132160,
+      "checkpoint_epoch_zero_indexed": -1,
+      "checkpoint_is_ema": false,
+      "dataset_yaml": "/home/shivam.15279/ICA-CA-E1/strict-v3/llvip_train_val_only.yaml",
+      "training_opt_sha256": "edb34f34a6e319c91210c35073e4d98c49b972a6cc25a6ebc75bc519f199baae",
+      "training_hyp_sha256": "772ef570a2e13469968897ff531e3808d653812f352fc3d7847471a81bf50e1d"
+    },
+    "ICAFusion baseline": {
+      "run": "ICAFUS_BASE_STRICT_B8",
+      "checkpoint_sha256": "06ae19405c1d734e37cfa5fdc958fcd0bd0a78680fdb1a8c88669d9cec44638c",
+      "training_cfg_recorded": "models/transformer/yolov5l_Transfusion_LLVIP.yaml",
+      "training_yaml_nc": 1,
+      "checkpoint_model_nc": 1,
+      "head_nc": 1,
+      "head_output_per_anchor": 6,
+      "head_layer_count": 3,
+      "total_model_parameters": 120251994,
+      "p5_class": "TransformerFusionBlock",
+      "attention_modules": [],
+      "p5_residual_attention_parameters": 0,
+      "checkpoint_epoch_zero_indexed": -1,
+      "checkpoint_is_ema": false,
+      "dataset_yaml": "/home/shivam.15279/ICA-CA-E1/strict-v3/llvip_train_val_only.yaml",
+      "training_opt_sha256": "7ae02ee726b6d42614c44e4ca4b55413c59a036b68484c49fee79ce6e79c2603",
+      "training_hyp_sha256": "772ef570a2e13469968897ff531e3808d653812f352fc3d7847471a81bf50e1d"
+    }
+  },
+  "warnings": [],
+  "training_option_differences": {
+    "cfg": {
+      "E1": "models/transformer/ica_ca_e1.yaml",
+      "baseline": "models/transformer/yolov5l_Transfusion_LLVIP.yaml"
+    },
+    "name": {
+      "E1": "E1_CA_STRICT",
+      "baseline": "ICAFUS_BASE_STRICT_B8"
+    },
+    "save_dir": {
+      "E1": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/E1_CA_STRICT",
+      "baseline": "/home/shivam.15279/ICA-CA-E1/strict-v3/training_runs/ICAFUS_BASE_STRICT_B8"
+    }
+  },
+  "unexpected_option_differences": {},
+  "training_hyperparameters_equal": true,
+  "both_use_same_data_manifest": true,
+  "both_use_same_initial_weights": true,
+  "both_same_epoch_batch_image_size": true,
+  "model_parameter_difference_e1_minus_baseline": 132160,
+  "checks_passed": true
+}

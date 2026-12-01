@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#PBS -N E1_CA_STRICT
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=30:00:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E1"
+STAGE="$ROOT/strict-v3"
+CODE="$STAGE/code"
+PY="$ROOT/.e1-env/bin/python"
+DATA="$STAGE/llvip_train_val_only.yaml"
+RUNS="$STAGE/training_runs"
+NAME="E1_CA_STRICT"
+if [[ ! -s "$STAGE/preflight_verified.json" ]]; then echo "Missing verified preflight"; exit 2; fi
+if [[ -e "$RUNS/$NAME" ]]; then echo "Experiment already exists; refusing overwrite"; exit 3; fi
+for p in "$PY" "$DATA" "$CODE/train.py" "$ROOT/runtime-source/yolov5l.pt"; do
+  if [[ ! -f "$p" ]]; then echo "Missing $p"; exit 4; fi
+done
+mkdir -p "$RUNS"
+cd "$CODE"
+export PATH="$ROOT/.e1-env/bin:$PATH"
+export MPLBACKEND=Agg WANDB_MODE=disabled OMP_NUM_THREADS=4
+export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+echo "START $(date -Is) PBS ${PBS_JOBID:-unknown} host $(hostname)"
+nvidia-smi
+"$PY" -c 'import torch; assert torch.cuda.is_available(), "No CUDA allocation"'
+exec "$PY" -m train \
+  --cfg "models/transformer/ica_ca_e1.yaml" \
+  --data "$DATA" --weights "$ROOT/runtime-source/yolov5l.pt" \
+  --device 0 --workers 4 --epochs 60 --batch-size 8 --img-size 640 640 \
+  --project "$RUNS" --name "$NAME"
