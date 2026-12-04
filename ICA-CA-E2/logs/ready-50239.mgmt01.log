@@ -1,0 +1,24 @@
+HOST=gpu01 JOB=50239.mgmt01
+CUDA_VISIBLE_DEVICES=UNSET
+NVIDIA_VISIBLE_DEVICES=UNSET
+PBS_GPUFILE=UNSET
+PyTorch: 2.8.0+cu128
+CUDA build: 12.8
+CUDA_VISIBLE_DEVICES: None
+Visible GPUs: 8
+WARNING: E1-compatible shared GPU visibility
+GPU: NVIDIA H100 80GB HBM3
+Capability: (9, 0)
+Overriding model.yaml nc=80 with nc=1
+Model parameters: 65747863
+FORWARD AND LOSS: PASS 12.964153289794922
+BACKWARD RGB + THERMAL: PASS
+RCA GRADIENT: PASS
+Peak allocated GPU memory GiB: 2.228196620941162
+E2 TRAINING-PATH PREFLIGHT PASSED
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/scripts/train_e2.py", line 152, in <module>
+    main()
+  File "$HOME/ICA-CA-E2/scripts/train_e2.py", line 76, in main
+    assert torch.cuda.device_count() == 1, "GPU allocation not isolated: aborting"
+AssertionError: GPU allocation not isolated: aborting

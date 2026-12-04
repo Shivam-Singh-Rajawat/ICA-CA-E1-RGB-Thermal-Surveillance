@@ -1,0 +1,20 @@
+HOST: gpu01
+JOB: 49394.mgmt01
+PyTorch 2.8.0+cu128
+Overriding model.yaml nc=80 with nc=1
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/tests/preflight_cpu.py", line 8, in <module>
+    model=ICACAE2(rca=True).cpu().train()
+  File "$HOME/ICA-CA-E2/source/e2_model.py", line 17, in __init__
+    super().__init__(
+  File "$HOME/llvip_env/lib64/python3.9/site-packages/ultralytics/nn/tasks.py", line 549, in __init__
+    m.stride = torch.tensor([s / x.shape[-2] for x in _forward(torch.zeros(1, ch, s, s))])  # forward
+  File "$HOME/llvip_env/lib64/python3.9/site-packages/ultralytics/nn/tasks.py", line 542, in _forward
+    output = self.forward(x)
+  File "$HOME/llvip_env/lib64/python3.9/site-packages/ultralytics/nn/tasks.py", line 162, in forward
+    return self.predict(x, *args, **kwargs)
+  File "$HOME/llvip_env/lib64/python3.9/site-packages/ultralytics/nn/tasks.py", line 179, in predict
+    return self._predict_once(x, profile, embed)
+  File "$HOME/ICA-CA-E2/source/e2_model.py", line 52, in _predict_once
+    return super()._predict_once(
+TypeError: _predict_once() takes from 2 to 4 positional arguments but 5 were given

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#PBS -N E2_YOLO11_READY
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ncpus=1:ngpus=1:mem=48gb
+#PBS -l walltime=30:00:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+exec > "$ROOT/logs/ready-${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$ROOT/source" YOLO_CONFIG_DIR="$ROOT/configs" MPLBACKEND=Agg OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+echo "HOST=$(hostname) JOB=$PBS_JOBID"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-UNSET}"
+echo "NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-UNSET}"
+echo "PBS_GPUFILE=${PBS_GPUFILE:-UNSET}"
+if [[ -z "${CUDA_VISIBLE_DEVICES:-}" || "${CUDA_VISIBLE_DEVICES}" == all || "${CUDA_VISIBLE_DEVICES}" == none || "${CUDA_VISIBLE_DEVICES}" == *,* ]]; then
+  echo "GPU_BINDING_UNRESOLVED: no unique authorized CUDA device; stopping"
+  exit 42
+fi
+PY="$HOME/llvip_env/bin/python"
+"$PY" -u tests/preflight.py
+"$PY" -u scripts/train_e2.py --device cuda --epochs 1 --batch 4 --accumulate 2 --max-steps 2 --out "$ROOT/results/gpu_smoke_${PBS_JOBID}"
+echo "GPU_REAL_BATCH_SMOKE_PASSED"
+"$PY" -u scripts/train_e2.py --device cuda --epochs 60 --batch 4 --accumulate 2 --out "$ROOT/results/e2_rca" --resume

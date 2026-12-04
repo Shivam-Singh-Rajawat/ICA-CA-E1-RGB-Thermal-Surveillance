@@ -1,0 +1,68 @@
+HOST: gpu01
+JOB: 49366.mgmt01
+PBS_GPUFILE: unset
+Sun Nov 29 19:48:49 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.124.06             Driver Version: 570.124.06     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          Off |   00000000:0A:00.0 Off |                    0 |
+| N/A   52C    P0            143W /  700W |   76660MiB /  81559MiB |     41%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H100 80GB HBM3          Off |   00000000:18:00.0 Off |                    0 |
+| N/A   43C    P0            264W /  700W |   21444MiB /  81559MiB |     42%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA H100 80GB HBM3          Off |   00000000:3B:00.0 Off |                    0 |
+| N/A   58C    P0            399W /  700W |   32559MiB /  81559MiB |     60%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA H100 80GB HBM3          Off |   00000000:44:00.0 Off |                    0 |
+| N/A   42C    P0             71W /  700W |      72MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA H100 80GB HBM3          Off |   00000000:87:00.0 Off |                    0 |
+| N/A   35C    P0             98W /  700W |   27495MiB /  81559MiB |     52%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA H100 80GB HBM3          Off |   00000000:90:00.0 Off |                    0 |
+| N/A   38C    P0            191W /  700W |    9482MiB /  81559MiB |     47%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA H100 80GB HBM3          Off |   00000000:B9:00.0 Off |                    0 |
+| N/A   29C    P0             70W /  700W |      29MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA H100 80GB HBM3          Off |   00000000:C2:00.0 Off |                    0 |
+| N/A   42C    P0            124W /  700W |   76137MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         3218341      C   python                                76632MiB |
+|    0   N/A  N/A         3284992      G   ...a-new/lib/ollama/llama-server          7MiB |
+|    1   N/A  N/A         3262541      C   ...0261128-v1/venv310/bin/python      21310MiB |
+|    2   N/A  N/A         4115233      C   ...ba3b-600k-v1/.venv/bin/python      32426MiB |
+|    4   N/A  N/A         3284992    C+G   ...a-new/lib/ollama/llama-server      27457MiB |
+|    5   N/A  N/A         3522568      C   python3                                9412MiB |
+|    7   N/A  N/A         1260212      C   VLLM::EngineCore                      76124MiB |
++-----------------------------------------------------------------------------------------+
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '$HOME/ICA-CA-E2/configs/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+PyTorch: 2.8.0+cu128
+CUDA build: 12.8
+CUDA_VISIBLE_DEVICES: None
+Visible GPUs: 8
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/tests/preflight.py", line 14, in <module>
+    assert torch.cuda.device_count() == 1, (
+AssertionError: GPU allocation isolation must be verified

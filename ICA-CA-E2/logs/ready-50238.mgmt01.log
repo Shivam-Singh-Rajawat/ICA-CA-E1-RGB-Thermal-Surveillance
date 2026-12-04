@@ -1,0 +1,12 @@
+HOST=gpu01 JOB=50238.mgmt01
+CUDA_VISIBLE_DEVICES=UNSET
+NVIDIA_VISIBLE_DEVICES=UNSET
+PBS_GPUFILE=UNSET
+PyTorch: 2.8.0+cu128
+CUDA build: 12.8
+CUDA_VISIBLE_DEVICES: None
+Visible GPUs: 8
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/tests/preflight.py", line 14, in <module>
+    assert torch.cuda.device_count() == 1, (
+AssertionError: GPU allocation isolation must be verified

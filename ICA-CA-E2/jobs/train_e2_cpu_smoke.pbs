@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#PBS -N E2_CPU_SMOKE
+#PBS -q workq
+#PBS -j oe
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=00:30:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+mkdir -p logs
+exec > "$ROOT/logs/cpu_train_${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$ROOT/source"
+export YOLO_CONFIG_DIR="$ROOT/configs"
+export MPLBACKEND=Agg
+export OMP_NUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=""
+"$HOME/llvip_env/bin/python" -u scripts/train_e2.py --device cpu --epochs 1 --batch 1 --accumulate 1 --workers 0 --max-steps 1 --out "$ROOT/results/cpu_smoke_20261130"

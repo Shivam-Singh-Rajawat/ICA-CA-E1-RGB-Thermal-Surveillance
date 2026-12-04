@@ -1,0 +1,175 @@
+HOST=gpu01 JOB=50245.mgmt01
+CUDA visibility None count 8
+Overriding model.yaml nc=80 with nc=1
+val epoch=60 images=8/1202
+{"split": "val", "epoch": 60, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_060.pt", "weights_sha256": "7ccc4e2231bdac97339a34fcf6f02a7ec1eb0613a09139a45727c463d85f35f4", "images": 8, "ground_truth_boxes": 38, "predictions_after_nms": 42, "metrics": {"TP": 37, "FP": 2, "FN": 1, "precision": 0.948716778694605, "recall": 0.9736613950711146, "F1": 0.9610272472680892, "mAP50": 0.9644287642182378, "mAP50_95": 0.6288041846236838, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.679369870573282, "nms": 41.3631210103631, "total": 61.042490880936384}, "fps_inference_plus_nms": 16.382031361572448, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": true}
+EVALUATION_SMOKE_PASSED
+CUDA visibility None count 8
+Overriding model.yaml nc=80 with nc=1
+val epoch=10 images=100/1202
+val epoch=10 images=200/1202
+val epoch=10 images=300/1202
+val epoch=10 images=400/1202
+val epoch=10 images=500/1202
+val epoch=10 images=600/1202
+val epoch=10 images=700/1202
+val epoch=10 images=800/1202
+val epoch=10 images=900/1202
+val epoch=10 images=1000/1202
+val epoch=10 images=1100/1202
+val epoch=10 images=1200/1202
+val epoch=10 images=1202/1202
+{"split": "val", "epoch": 10, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_010.pt", "weights_sha256": "96fae46f46d239d79f875b19c05816686df16cbf3bf3457a28916eeb947e1e99", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 8002, "metrics": {"TP": 3149, "FP": 148, "FN": 187, "precision": 0.9551090496790619, "recall": 0.9439083731649679, "F1": 0.9494756798255524, "mAP50": 0.9732547907310164, "mAP50_95": 0.6328768744022487, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 18.64811489838927, "nms": 3.1253422630606793, "total": 21.77345716144995}, "fps_inference_plus_nms": 45.92747915891403, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+Overriding model.yaml nc=80 with nc=1
+val epoch=20 images=100/1202
+val epoch=20 images=200/1202
+val epoch=20 images=300/1202
+val epoch=20 images=400/1202
+val epoch=20 images=500/1202
+val epoch=20 images=600/1202
+val epoch=20 images=700/1202
+val epoch=20 images=800/1202
+val epoch=20 images=900/1202
+val epoch=20 images=1000/1202
+val epoch=20 images=1100/1202
+val epoch=20 images=1200/1202
+val epoch=20 images=1202/1202
+{"split": "val", "epoch": 20, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_020.pt", "weights_sha256": "cf7958caf94c5f04e3151b57ee0ad7a5420bbf0e632698a9774599005d1e3ca0", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 4662, "metrics": {"TP": 3160, "FP": 144, "FN": 176, "precision": 0.9563902700503273, "recall": 0.947242206235012, "F1": 0.9517942572528152, "mAP50": 0.9731732784278497, "mAP50_95": 0.6386050008339927, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.684837006044862, "nms": 3.180455382349289, "total": 22.865292388394153}, "fps_inference_plus_nms": 43.734406847452995, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+Overriding model.yaml nc=80 with nc=1
+val epoch=30 images=100/1202
+val epoch=30 images=200/1202
+val epoch=30 images=300/1202
+val epoch=30 images=400/1202
+val epoch=30 images=500/1202
+val epoch=30 images=600/1202
+val epoch=30 images=700/1202
+val epoch=30 images=800/1202
+val epoch=30 images=900/1202
+val epoch=30 images=1000/1202
+val epoch=30 images=1100/1202
+val epoch=30 images=1200/1202
+val epoch=30 images=1202/1202
+{"split": "val", "epoch": 30, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_030.pt", "weights_sha256": "638f43db84497d0769c6849e711a1f7005e96061b24609a6988e70aa424c2df4", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 4499, "metrics": {"TP": 3177, "FP": 172, "FN": 159, "precision": 0.9486407647560385, "recall": 0.9523259997880301, "F1": 0.9504798101534959, "mAP50": 0.9669516853782665, "mAP50_95": 0.6349472684720493, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.896835984411137, "nms": 3.1074979458741856, "total": 23.004333930285323}, "fps_inference_plus_nms": 43.47006972818696, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+Overriding model.yaml nc=80 with nc=1
+val epoch=40 images=100/1202
+val epoch=40 images=200/1202
+val epoch=40 images=300/1202
+val epoch=40 images=400/1202
+val epoch=40 images=500/1202
+val epoch=40 images=600/1202
+val epoch=40 images=700/1202
+val epoch=40 images=800/1202
+val epoch=40 images=900/1202
+val epoch=40 images=1000/1202
+val epoch=40 images=1100/1202
+val epoch=40 images=1200/1202
+val epoch=40 images=1202/1202
+{"split": "val", "epoch": 40, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_040.pt", "weights_sha256": "cb3c46d7c7c0f2e34bce27541449bcde41050795d4c439705c5f16815093abae", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 4279, "metrics": {"TP": 3155, "FP": 168, "FN": 181, "precision": 0.9494454018197841, "recall": 0.9457853386960101, "F1": 0.9476118361072041, "mAP50": 0.9663371895499407, "mAP50_95": 0.6367535457619043, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.699265610135335, "nms": 3.13290302485178, "total": 22.832168634987116}, "fps_inference_plus_nms": 43.797854508994796, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+Overriding model.yaml nc=80 with nc=1
+val epoch=50 images=100/1202
+val epoch=50 images=200/1202
+val epoch=50 images=300/1202
+val epoch=50 images=400/1202
+val epoch=50 images=500/1202
+val epoch=50 images=600/1202
+val epoch=50 images=700/1202
+val epoch=50 images=800/1202
+val epoch=50 images=900/1202
+val epoch=50 images=1000/1202
+val epoch=50 images=1100/1202
+val epoch=50 images=1200/1202
+val epoch=50 images=1202/1202
+{"split": "val", "epoch": 50, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_050.pt", "weights_sha256": "e5d43a4875f4ce3b002b2ef7f2b8c238dc95f149de76ef6c1aea33dec7c31708", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 3902, "metrics": {"TP": 3123, "FP": 161, "FN": 213, "precision": 0.9509537263363064, "recall": 0.9361510791366906, "F1": 0.9434943459811235, "mAP50": 0.9558786147115459, "mAP50_95": 0.6188610435477717, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.66341016829609, "nms": 3.062463267869045, "total": 22.725873436165134}, "fps_inference_plus_nms": 44.00270919438617, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+Overriding model.yaml nc=80 with nc=1
+val epoch=60 images=100/1202
+val epoch=60 images=200/1202
+val epoch=60 images=300/1202
+val epoch=60 images=400/1202
+val epoch=60 images=500/1202
+val epoch=60 images=600/1202
+val epoch=60 images=700/1202
+val epoch=60 images=800/1202
+val epoch=60 images=900/1202
+val epoch=60 images=1000/1202
+val epoch=60 images=1100/1202
+val epoch=60 images=1200/1202
+val epoch=60 images=1202/1202
+{"split": "val", "epoch": 60, "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_060.pt", "weights_sha256": "7ccc4e2231bdac97339a34fcf6f02a7ec1eb0613a09139a45727c463d85f35f4", "images": 1202, "ground_truth_boxes": 3336, "predictions_after_nms": 3810, "metrics": {"TP": 3135, "FP": 145, "FN": 201, "precision": 0.9557917836393577, "recall": 0.9397282065147773, "F1": 0.9476919297146926, "mAP50": 0.9571795860091277, "mAP50_95": 0.6184535855390197, "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"}, "timing_ms_per_pair": {"inference": 19.638928251585824, "nms": 2.9992986588232133, "total": 22.63822691040904}, "fps_inference_plus_nms": 44.173070795584295, "precision_mode": "fp16", "img_size": 640, "batch_size": 1, "conf_threshold": 0.001, "nms_iou": 0.5, "max_det": 300, "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382", "manifest": {"rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt", "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt", "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46", "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"}, "smoke_only": false}
+FROZEN_E2_SELECTION 20
+Overriding model.yaml nc=80 with nc=1
+test epoch=20 images=100/3463
+test epoch=20 images=200/3463
+test epoch=20 images=300/3463
+test epoch=20 images=400/3463
+test epoch=20 images=500/3463
+test epoch=20 images=600/3463
+test epoch=20 images=700/3463
+test epoch=20 images=800/3463
+test epoch=20 images=900/3463
+test epoch=20 images=1000/3463
+test epoch=20 images=1100/3463
+test epoch=20 images=1200/3463
+test epoch=20 images=1300/3463
+test epoch=20 images=1400/3463
+test epoch=20 images=1500/3463
+test epoch=20 images=1600/3463
+test epoch=20 images=1700/3463
+test epoch=20 images=1800/3463
+test epoch=20 images=1900/3463
+test epoch=20 images=2000/3463
+test epoch=20 images=2100/3463
+test epoch=20 images=2200/3463
+test epoch=20 images=2300/3463
+test epoch=20 images=2400/3463
+test epoch=20 images=2500/3463
+test epoch=20 images=2600/3463
+test epoch=20 images=2700/3463
+test epoch=20 images=2800/3463
+test epoch=20 images=2900/3463
+test epoch=20 images=3000/3463
+test epoch=20 images=3100/3463
+test epoch=20 images=3200/3463
+test epoch=20 images=3300/3463
+test epoch=20 images=3400/3463
+test epoch=20 images=3463/3463
+{
+  "split": "test",
+  "epoch": 20,
+  "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_020.pt",
+  "weights_sha256": "cf7958caf94c5f04e3151b57ee0ad7a5420bbf0e632698a9774599005d1e3ca0",
+  "images": 3463,
+  "ground_truth_boxes": 8302,
+  "predictions_after_nms": 16168,
+  "metrics": {
+    "TP": 6989,
+    "FP": 653,
+    "FN": 1313,
+    "precision": 0.914548248544963,
+    "recall": 0.8418139290820572,
+    "F1": 0.8766750551220764,
+    "mAP50": 0.907248389154771,
+    "mAP50_95": 0.5516613692653073,
+    "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"
+  },
+  "timing_ms_per_pair": {
+    "inference": 19.42873872018363,
+    "nms": 3.1071085017040017,
+    "total": 22.535847221887632
+  },
+  "fps_inference_plus_nms": 44.37374775192671,
+  "precision_mode": "fp16",
+  "img_size": 640,
+  "batch_size": 1,
+  "conf_threshold": 0.001,
+  "nms_iou": 0.5,
+  "max_det": 300,
+  "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382",
+  "manifest": {
+    "rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/test_rgb.txt",
+    "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/test_ir.txt",
+    "rgb_sha256": "8719bc82aa57f7c4fb84d90beb7a08d1ffcc114a0e4cc8aea50709d03f72c889",
+    "ir_sha256": "c4548deed662b037e167b0519bdd8ffd4d8b2e23b400e49b70cb7837037936af"
+  },
+  "smoke_only": false
+}
+E2_OFFICIAL_TEST_COMPLETE

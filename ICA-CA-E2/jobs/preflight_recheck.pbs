@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N E2_GPU_RECHECK
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:host=gpu02:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=00:15:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+exec > "$ROOT/logs/recheck-${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$ROOT/source" YOLO_CONFIG_DIR="$ROOT/configs" MPLBACKEND=Agg OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
+echo "HOST=$(hostname) JOB=$PBS_JOBID"
+for k in CUDA_VISIBLE_DEVICES NVIDIA_VISIBLE_DEVICES PBS_GPUFILE PBS_GPU_LIST GPU_DEVICE_ORDINAL; do printf '%s=%s\n' "$k" "${!k:-UNSET}"; done
+if [[ -n "${PBS_GPUFILE:-}" && -r "$PBS_GPUFILE" ]]; then echo PBS_GPUFILE_CONTENT; cat "$PBS_GPUFILE"; fi
+/opt/pbs/bin/qstat -f "$PBS_JOBID" | grep -E 'exec_vnode|exec_host|Resource_List.ngpus' || true
+nvidia-smi --query-gpu=index,uuid,memory.total,memory.used,memory.free --format=csv
+"$HOME/llvip_env/bin/python" -u tests/preflight.py

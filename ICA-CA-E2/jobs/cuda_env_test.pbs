@@ -1,0 +1,55 @@
+#!/bin/bash
+#PBS -N E2_CUDA_TEST
+#PBS -q gpu
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=00:10:00
+#PBS -j oe
+
+set -euo pipefail
+
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+
+exec > "$ROOT/logs/cuda-test-${PBS_JOBID}.log" 2>&1
+
+module load cuda/12.8
+
+echo "HOST=$(hostname)"
+echo "JOB=$PBS_JOBID"
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-UNSET}"
+
+ENVFILE="${PBS_NODEFILE:-}.env"
+
+if [[ -z "${CUDA_VISIBLE_DEVICES:-}" && -r "$ENVFILE" ]]; then
+    GPU_ID=$(sed -n 's/^CUDA_VISIBLE_DEVICES=//p' "$ENVFILE")
+    if [[ "$GPU_ID" =~ ^([0-9]+|GPU-[0-9a-fA-F-]+)$ ]]; then
+        export CUDA_VISIBLE_DEVICES="$GPU_ID"
+        export CUDA_DEVICE_ORDER=PCI_BUS_ID
+    fi
+fi
+
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-UNSET}"
+
+if [[ ! "${CUDA_VISIBLE_DEVICES:-}" =~ ^([0-9]+|GPU-[0-9a-fA-F-]+)$ ]]; then
+    echo "PBS GPU assignment unavailable"
+    exit 42
+fi
+
+export PYTHONPATH="$ROOT/source"
+export YOLO_CONFIG_DIR="$ROOT/configs"
+export MPLBACKEND=Agg
+export OMP_NUM_THREADS=1
+
+PY="$HOME/llvip_env/bin/python"
+
+"$PY" -u tests/preflight.py
+
+"$PY" -u scripts/train_e2.py \
+    --device cuda \
+    --epochs 1 \
+    --batch 4 \
+    --accumulate 2 \
+    --max-steps 2 \
+    --out "$ROOT/results/gpu_smoke_${PBS_JOBID}"
+
+echo "GPU_SMOKE_TEST_PASSED"

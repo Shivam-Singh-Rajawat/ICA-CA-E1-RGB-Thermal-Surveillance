@@ -1,0 +1,50 @@
+#!/bin/bash
+#PBS -N E2_PREFLIGHT
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ncpus=4:ngpus=1:mem=24gb
+#PBS -l walltime=00:15:00
+
+set -euo pipefail
+
+ROOT="$HOME/ICA-CA-E2"
+
+cd "$ROOT"
+exec > "$ROOT/logs/preflight-${PBS_JOBID}.log" 2>&1
+
+export PYTHONPATH="$ROOT/source"
+export YOLO_CONFIG_DIR="$ROOT/configs"
+export MPLBACKEND=Agg
+export OMP_NUM_THREADS=4
+export PYTHONDONTWRITEBYTECODE=1
+
+echo "HOST: $(hostname)"
+echo "JOB: ${PBS_JOBID}"
+echo "PBS_GPUFILE: ${PBS_GPUFILE:-unset}"
+
+nvidia-smi --query-gpu=index,uuid,memory.used,memory.free --format=csv,noheader
+
+# PBS ngpus=1 is not proof of a physically bound CUDA device.
+echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-UNSET}"
+echo "NVIDIA_VISIBLE_DEVICES=${NVIDIA_VISIBLE_DEVICES:-UNSET}"
+echo "PBS_GPUFILE=${PBS_GPUFILE:-UNSET}"
+
+if [[ -z "${CUDA_VISIBLE_DEVICES:-}" && -n "${NVIDIA_VISIBLE_DEVICES:-}" &&
+      "${NVIDIA_VISIBLE_DEVICES}" != "all" &&
+      "${NVIDIA_VISIBLE_DEVICES}" != *,* &&
+      "${NVIDIA_VISIBLE_DEVICES}" != "none" ]]; then
+    export CUDA_VISIBLE_DEVICES="${NVIDIA_VISIBLE_DEVICES}"
+    echo "Using single NVIDIA_VISIBLE_DEVICES as CUDA_VISIBLE_DEVICES."
+fi
+
+if [[ -z "${CUDA_VISIBLE_DEVICES:-}" ||
+      "${CUDA_VISIBLE_DEVICES}" == "all" ||
+      "${CUDA_VISIBLE_DEVICES}" == *,* ||
+      "${CUDA_VISIBLE_DEVICES}" == "none" ]]; then
+    echo "GPU_BINDING_UNRESOLVED: PBS reserved ngpus=1 but gave no unique CUDA device."
+    echo "Aborting safely. Ask HPC staff to enable physical GPU binding via PBS hooks/cgroups"
+    echo "or provide an official per-job GPU UUID mapping."
+    exit 42
+fi
+
+"$HOME/llvip_env/bin/python" -u tests/preflight.py

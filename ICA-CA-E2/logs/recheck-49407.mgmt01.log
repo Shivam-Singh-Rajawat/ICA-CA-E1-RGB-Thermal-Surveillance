@@ -1,0 +1,26 @@
+HOST=gpu02 JOB=49407.mgmt01
+CUDA_VISIBLE_DEVICES=UNSET
+NVIDIA_VISIBLE_DEVICES=UNSET
+PBS_GPUFILE=UNSET
+PBS_GPU_LIST=UNSET
+GPU_DEVICE_ORDINAL=UNSET
+    exec_host = gpu02/8*4
+    exec_vnode = (gpu02:ncpus=4:ngpus=1:mem=25165824kb)
+    Resource_List.ngpus = 1
+index, uuid, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+0, GPU-da9cbc5e-5af7-36d0-efea-fcc1da157861, 81559 MiB, 77587 MiB, 3493 MiB
+1, GPU-4ed8257a-b1a4-0026-ff8f-8a0f42f38902, 81559 MiB, 76579 MiB, 4501 MiB
+2, GPU-19db00be-6cc8-242f-6b67-c05487fb2372, 81559 MiB, 76577 MiB, 4503 MiB
+3, GPU-4f468707-fed7-a55e-3174-628368d6c379, 81559 MiB, 76577 MiB, 4503 MiB
+4, GPU-ee335748-8273-2d67-42a5-d45463027c1b, 81559 MiB, 55717 MiB, 25363 MiB
+5, GPU-bff97893-385b-6f3f-831b-113284c2e1f1, 81559 MiB, 76905 MiB, 4175 MiB
+6, GPU-3a2f4cf3-9b32-14c9-3deb-29e55d1123bb, 81559 MiB, 57683 MiB, 23397 MiB
+7, GPU-65f63cc5-9366-5c2d-196a-6e7a0a62c1e8, 81559 MiB, 72683 MiB, 8397 MiB
+PyTorch: 2.8.0+cu128
+CUDA build: 12.8
+CUDA_VISIBLE_DEVICES: None
+Visible GPUs: 8
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/tests/preflight.py", line 14, in <module>
+    assert torch.cuda.device_count() == 1, (
+AssertionError: GPU allocation isolation must be verified

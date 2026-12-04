@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N E2_REAL_CPU
+#PBS -q workq
+#PBS -j oe
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=00:30:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+exec > "$ROOT/logs/realcpu-${PBS_JOBID}.log" 2>&1
+export CUDA_VISIBLE_DEVICES="" PYTHONPATH="$ROOT/source" YOLO_CONFIG_DIR="$ROOT/configs" MPLBACKEND=Agg OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
+echo "HOST=$(hostname) JOB=$PBS_JOBID"
+"$HOME/llvip_env/bin/python" -u tests/preflight_real_cpu.py

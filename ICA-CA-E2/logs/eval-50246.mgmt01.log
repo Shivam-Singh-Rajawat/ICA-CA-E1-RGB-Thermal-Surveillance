@@ -1,0 +1,7 @@
+HOST=gpu01 JOB=50246.mgmt01
+Traceback (most recent call last):
+  File "$HOME/ICA-CA-E2/scripts/evaluate_e2.py", line 219, in <module>
+    if __name__=='__main__': main()
+  File "$HOME/ICA-CA-E2/scripts/evaluate_e2.py", line 194, in main
+    if torch.cuda.device_count()!=1 and os.environ.get('E2_SHARED_VISIBILITY_APPROVED')!='1': raise RuntimeError('No verified unique GPU; obtain site-approved assignment or use CPU')
+RuntimeError: No verified unique GPU; obtain site-approved assignment or use CPU
