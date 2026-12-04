@@ -1,0 +1,13 @@
+{
+  "device": "cuda",
+  "epochs": 60,
+  "batch": 4,
+  "accumulate": 2,
+  "workers": 4,
+  "lr": 0.0001,
+  "seed": 42,
+  "max_steps": 0,
+  "out": "$HOME/ICA-CA-E2/results/e2_rca",
+  "resume": true,
+  "no_rca": false
+}
