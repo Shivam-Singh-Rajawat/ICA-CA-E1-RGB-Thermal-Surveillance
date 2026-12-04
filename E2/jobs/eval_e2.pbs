@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#PBS -N E2_EVALUATION
+#PBS -q gpu
+#PBS -j oe
+#PBS -l select=1:ngpus=1
+#PBS -l walltime=04:00:00
+set -euo pipefail
+ROOT="$HOME/ICA-CA-E2"
+cd "$ROOT"
+mkdir -p logs
+exec > "logs/eval-${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$ROOT/source" YOLO_CONFIG_DIR="$ROOT/configs" MPLBACKEND=Agg OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+PY="$HOME/llvip_env/bin/python"
+OUT="$ROOT/results/evaluation_${PBS_JOBID}"
+echo "HOST=$(hostname) JOB=$PBS_JOBID"
+"$PY" -u scripts/evaluate_e2.py --mode smoke --device cuda --precision fp16 --out "${OUT}_smoke"
+"$PY" -u scripts/evaluate_e2.py --mode full --device cuda --precision fp16 --out "$OUT"
