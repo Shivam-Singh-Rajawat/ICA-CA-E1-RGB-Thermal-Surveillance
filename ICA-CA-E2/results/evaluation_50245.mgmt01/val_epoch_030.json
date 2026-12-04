@@ -1,0 +1,40 @@
+{
+  "split": "val",
+  "epoch": 30,
+  "weights": "$HOME/ICA-CA-E2/results/e2_rca/epoch_030.pt",
+  "weights_sha256": "638f43db84497d0769c6849e711a1f7005e96061b24609a6988e70aa424c2df4",
+  "images": 1202,
+  "ground_truth_boxes": 3336,
+  "predictions_after_nms": 4499,
+  "metrics": {
+    "TP": 3177,
+    "FP": 172,
+    "FN": 159,
+    "precision": 0.9486407647560385,
+    "recall": 0.9523259997880301,
+    "F1": 0.9504798101534959,
+    "mAP50": 0.9669516853782665,
+    "mAP50_95": 0.6349472684720493,
+    "operating_point_note": "E1 interpolated maximum-F1 operating point at IoU 0.5"
+  },
+  "timing_ms_per_pair": {
+    "inference": 19.896835984411137,
+    "nms": 3.1074979458741856,
+    "total": 23.004333930285323
+  },
+  "fps_inference_plus_nms": 43.47006972818696,
+  "precision_mode": "fp16",
+  "img_size": 640,
+  "batch_size": 1,
+  "conf_threshold": 0.001,
+  "nms_iou": 0.5,
+  "max_det": 300,
+  "e1_metrics_sha256": "21076e6a703ac36bdd307124a8be62aeab27e4914c6e4dd66588d4084907b382",
+  "manifest": {
+    "rgb_manifest": "$HOME/ICA-CA-E1/strict-v3/val_rgb.txt",
+    "ir_manifest": "$HOME/ICA-CA-E1/strict-v3/val_ir.txt",
+    "rgb_sha256": "063bd5fc7596c42d7d8ae5ea1310bc6b934ed015f76dbdee391d898cef011a46",
+    "ir_sha256": "638dea578399ca4823da65f568db870297fed5ee764e8e192b2eda2692c20109"
+  },
+  "smoke_only": false
+}
